@@ -1,0 +1,234 @@
+.wrap {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.head h2 { font-size: 13px; font-weight: 600; color: var(--text2); letter-spacing: .4px; text-transform: uppercase; }
+.activeTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.activeDot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent);
+  animation: blink 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+.activeCause { color: var(--text3); font-style: italic; }
+
+.resultBadge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  letter-spacing: .3px;
+}
+.resolved   { color: var(--green);  border-color: rgba(34,197,94,.4);  background: rgba(34,197,94,.1); }
+.unresolved { color: var(--red);    border-color: rgba(239,68,68,.4);  background: rgba(239,68,68,.1); }
+
+/* ── Pipeline row ─────────────────────────── */
+.pipeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+/* ── Agent card ───────────────────────────── */
+.card {
+  flex: 1;
+  min-width: 180px;
+  max-width: 280px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  transition: border-color .3s, box-shadow .3s;
+}
+.cardActive {
+  border-color: var(--agent-color, var(--accent));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--agent-color, var(--accent)) 30%, transparent);
+}
+.cardDone { border-color: var(--border2); }
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.agentNum {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.agentLabel { font-size: 11px; font-weight: 700; letter-spacing: .2px; }
+.agentTag {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--a3-color);
+  background: rgba(74,222,128,.1);
+  border: 1px solid rgba(74,222,128,.2);
+  border-radius: 8px;
+  padding: 1px 6px;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+.cardSpinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.1);
+  border-top-color: var(--agent-color, var(--accent));
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cardBody {
+  padding: 10px 12px;
+  flex: 1;
+  min-height: 70px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.idle  { color: var(--text3); font-style: italic; font-size: 11px; }
+.working {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--text2); font-size: 11px;
+}
+.workDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Agent 1 */
+.a1Content { display: flex; flex-direction: column; gap: 6px; }
+.reading { display: flex; align-items: baseline; gap: 4px; }
+.sensorValue { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: var(--yellow); }
+.sensorUnit  { font-size: 11px; color: var(--text3); }
+.desc { font-size: 11px; color: var(--text2); line-height: 1.6; }
+
+/* Agent 2 */
+.sevBadge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  border: 1px solid;
+  display: inline-block;
+  margin-bottom: 7px;
+}
+.reasoning { font-size: 11px; color: var(--text2); line-height: 1.6; }
+
+/* Agent 3 */
+.attemptList { display: flex; flex-direction: column; gap: 6px; }
+.attempt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+.attOk   { background: rgba(34,197,94,.08);  border-left: 2px solid var(--green); }
+.attFail { background: rgba(239,68,68,.08);  border-left: 2px solid var(--red); }
+.attNum  { font-size: 10px; color: var(--text3); font-weight: 600; flex-shrink: 0; }
+.attTick  { color: var(--green); font-weight: 700; flex-shrink: 0; }
+.attCross { color: var(--red);   font-weight: 700; flex-shrink: 0; }
+.attBody { flex: 1; min-width: 0; }
+.attAction { color: var(--text); font-weight: 500; word-break: break-word; }
+.attReading { color: var(--text3); margin-top: 2px; font-family: "JetBrains Mono", monospace; font-size: 10px; }
+
+/* Agent 4 */
+.alertLevel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  border: 1px solid;
+  display: inline-block;
+  margin-bottom: 7px;
+}
+.alertMsg { font-size: 11px; color: var(--text2); line-height: 1.6; }
+.emergencyInline {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(239,68,68,.08);
+  border: 1px solid rgba(239,68,68,.2);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  line-height: 1.5;
+}
+
+/* ── Connector arrow ──────────────────────── */
+.arrow {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2px;
+  margin-top: 32px;
+  flex-shrink: 0;
+  gap: 0;
+  opacity: .25;
+  transition: opacity .3s;
+}
+.arrowActive { opacity: 1; }
+.arrowLine {
+  width: 20px;
+  height: 2px;
+  background: var(--border2);
+}
+.arrowActive .arrowLine {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+.arrowHead {
+  font-size: 8px;
+  color: var(--border2);
+  line-height: 1;
+  margin-left: 10px;
+}
+.arrowActive .arrowHead {
+  color: var(--accent);
+}

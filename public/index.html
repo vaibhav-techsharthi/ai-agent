@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XYZ Plant — Multi-Agent Monitoring</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>XYZ Industrial Plant · Multi-Agent Monitoring</h1>
+    <div class="status-bar">
+      <span id="engine-status" class="badge pending">engine: connecting…</span>
+      <span id="gemini-status" class="badge pending">gemini: ?</span>
+      <span id="conn-status" class="badge pending">socket: ?</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── Left: sensor trigger console ───────────────────── -->
+    <section class="panel" id="trigger-panel">
+      <h2>⚙ Trigger an Incident</h2>
+
+      <label for="sensor-select">Sensor</label>
+      <select id="sensor-select"></select>
+
+      <label for="cause-input">Reported Cause <span class="hint">(what the operator suspects happened)</span></label>
+      <input id="cause-input" type="text" placeholder="e.g. cooling pump failure, valve jam, bearing wear…" />
+      <div class="quick-causes">
+        <button class="chip" data-cause="cooling pump failure">cooling pump failure</button>
+        <button class="chip" data-cause="valve stuck open">valve stuck open</button>
+        <button class="chip" data-cause="bearing wear on motor">bearing wear</button>
+        <button class="chip" data-cause="chemical leakage">chemical leakage</button>
+        <button class="chip" data-cause="power grid fluctuation">grid fluctuation</button>
+        <button class="chip" data-cause="external fire near unit">external fire</button>
+      </div>
+
+      <label for="direction-select">Deviation Direction</label>
+      <div class="direction-row">
+        <label class="radio"><input type="radio" name="direction" value="high" checked /> spike HIGH</label>
+        <label class="radio"><input type="radio" name="direction" value="low" /> drop LOW</label>
+      </div>
+
+      <label for="intensity-range">Intensity: <strong id="intensity-label">50%</strong></label>
+      <input type="range" id="intensity-range" min="0" max="100" value="50" />
+
+      <button id="trigger-btn" class="primary">🚨 Trigger Anomaly</button>
+      <div id="trigger-note" class="hint"></div>
+    </section>
+
+    <!-- ── Right: agent activity ──────────────────────────── -->
+    <section class="panel wide">
+      <h2>🖥 Agent Pipeline <span class="hint" id="pipeline-state"></span></h2>
+
+      <!-- live sensor gauges -->
+      <div id="sensor-grid"></div>
+
+      <!-- agent cards -->
+      <div class="agent-columns">
+        <div class="agent-card" id="agent1">
+          <div class="agent-head a1">Agent 1 · Anomaly Detector</div>
+          <div class="agent-body" id="agent1-body"><span class="hint">waiting…</span></div>
+        </div>
+        <div class="agent-card" id="agent2">
+          <div class="agent-head a2">Agent 2 · Severity Assessor</div>
+          <div class="agent-body" id="agent2-body"><span class="hint">waiting…</span></div>
+        </div>
+        <div class="agent-card" id="agent3">
+          <div class="agent-head a3">Agent 3 · Fixer <span class="loop-badge">loop ×3</span></div>
+          <div class="agent-body" id="agent3-body"><span class="hint">waiting…</span></div>
+        </div>
+        <div class="agent-card" id="agent4">
+          <div class="agent-head a4">Agent 4 · Alert Agent</div>
+          <div class="agent-body" id="agent4-body"><span class="hint">waiting…</span></div>
+        </div>
+      </div>
+
+      <!-- emergency banner -->
+      <div id="emergency-banner" class="hidden">
+        <div class="em-title">🚨 EMERGENCY ACTION EXECUTED</div>
+        <div class="em-sensor" id="em-sensor"></div>
+        <div class="em-action" id="em-action"></div>
+        <div class="em-meta">Safety officer notified via SMS + PA system · Incident ID logged for post-event review</div>
+      </div>
+
+      <!-- event log -->
+      <h2>📜 Event Log</h2>
+      <div id="event-log"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

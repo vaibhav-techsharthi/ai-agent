@@ -1,0 +1,32 @@
+.wrap {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { font-size: 13px; font-weight: 600; color: var(--text2); letter-spacing: .4px; text-transform: uppercase; }
+.count { font-size: 11px; font-weight: 600; color: var(--text3); background: var(--bg3); border: 1px solid var(--border); padding: 2px 8px; border-radius: 10px; }
+
+.log {
+  background: #04070d;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.empty { color: var(--text3); font-style: italic; padding: 10px; text-align: center; }
+
+.entry { display: flex; gap: 12px; line-height: 1.6; word-break: break-word; }
+.ts  { color: var(--text3); flex-shrink: 0; }
+.type { flex-shrink: 0; font-weight: 600; min-width: 76px; }
+.msg  { flex: 1; color: var(--text2); }

@@ -1,0 +1,15 @@
+{
+  "name": "aurex-multi-agent-dashboard",
+  "version": "1.0.0",
+  "description": "Aurex Process Industries Unit 7 — Multi-Agent Industrial Sensor Monitoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "npm run build:dashboard",
+    "build:dashboard": "cd dashboard && npm install && npm run build"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

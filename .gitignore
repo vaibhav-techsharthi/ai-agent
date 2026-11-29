@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Env — never commit secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,139 @@
+.panel {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: fit-content;
+}
+
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { font-size: 13px; font-weight: 600; color: var(--text2); letter-spacing: .4px; text-transform: uppercase; }
+.mode { font-size: 10px; font-weight: 600; color: var(--text3); background: var(--bg3); padding: 3px 8px; border-radius: 10px; border: 1px solid var(--border); }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.sub { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 10px; }
+
+.select, .input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+}
+.select:focus, .input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+.select option { background: var(--bg2); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text3);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.chip:hover { border-color: var(--accent); color: var(--a1-color); }
+.chipActive { border-color: var(--accent); color: var(--a1-color); background: rgba(59,130,246,.1); }
+
+.directionRow { display: flex; gap: 8px; }
+.dirBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text3);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: inherit;
+}
+.dirArrow { font-size: 10px; }
+.dirHigh { border-color: rgba(239,68,68,.5); color: var(--red); background: rgba(239,68,68,.08); }
+.dirLow  { border-color: rgba(59,130,246,.5); color: var(--a1-color); background: rgba(59,130,246,.08); }
+
+.intensityHead { display: flex; justify-content: space-between; align-items: center; }
+.intensityValue {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a1-color);
+}
+.range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--green), var(--yellow), var(--red));
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(255,255,255,.5);
+  border: 3px solid var(--bg1);
+}
+.intensityScale { display: flex; justify-content: space-between; font-size: 9px; color: var(--text3); }
+
+.triggerBtn {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: .3px;
+  transition: opacity .2s, transform .1s, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(239,68,68,.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.triggerBtn:hover:not(:disabled) { opacity: .92; box-shadow: 0 6px 20px rgba(239,68,68,.45); }
+.triggerBtn:active:not(:disabled) { transform: scale(.97); }
+.triggerBtn:disabled { opacity: .45; cursor: not-allowed; }
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

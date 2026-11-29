@@ -1,0 +1,37 @@
+.bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .bar { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color .3s;
+}
+.tileIcon { font-size: 22px; flex-shrink: 0; }
+.tileValue {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: "JetBrains Mono", monospace;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.tileLabel { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: .4px; }
+
+.tile-blue   .tileValue { color: var(--a1-color); }
+.tile-blue   { border-color: rgba(56,189,248,.15); }
+.tile-green  .tileValue { color: var(--green); }
+.tile-green  { border-color: rgba(34,197,94,.15); }
+.tile-orange .tileValue { color: var(--orange); }
+.tile-orange { border-color: rgba(249,115,22,.15); }
+.tile-red    .tileValue { color: var(--red); }
+.tile-red    { border-color: rgba(239,68,68,.15); }
